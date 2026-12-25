@@ -1,0 +1,194 @@
+:root {
+  --bg-page: #edf1f0;
+  --bg-card: #ffffff;
+  --text-main: #0b4a2b;
+  --accent: #0f7644;
+  --accent-hover: #0b5d35;
+  --accent-gold: #b89346;
+  --btn-bg: #f8fbf9;
+  --btn-border: #cfe0d7;
+  --shadow-card: 0 12px 36px rgba(15, 23, 42, 0.08);
+  --shadow-btn-hover: 0 8px 20px rgba(15, 118, 68, 0.22);
+  --radius-card: 20px;
+  --radius-btn: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at top center, rgba(15, 118, 68, 0.08), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(184, 147, 70, 0.09), transparent 45%),
+    var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hub-wrapper {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+.hub-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-card);
+  border: 1px solid rgba(15, 118, 68, 0.12);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 40px 36px 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hub-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hub-logo {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.hub-divider {
+  width: 100%;
+  max-width: 320px;
+  height: 1px;
+  border: 0;
+  margin: 28px 0 30px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(15, 118, 68, 0.28),
+    rgba(184, 147, 70, 0.35),
+    transparent
+  );
+}
+
+.hub-buttons {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hub-button {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 22px;
+  border-radius: var(--radius-btn);
+  border: 1.5px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--text-main);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
+}
+
+.hub-button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  box-shadow: var(--shadow-btn-hover);
+  transform: translateY(-2px);
+}
+
+.hub-button:active {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(0);
+}
+
+.hub-button:focus-visible {
+  outline: 3px solid rgba(15, 118, 68, 0.35);
+  outline-offset: 2px;
+}
+
+/* Monitores amplos */
+@media (min-width: 1200px) {
+  .hub-card {
+    max-width: 560px;
+    padding: 46px 44px 50px;
+  }
+
+  .hub-logo {
+    max-width: 240px;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+  .hub-wrapper {
+    padding: 20px 14px;
+  }
+
+  .hub-card {
+    padding: 28px 20px 32px;
+    border-radius: 16px;
+  }
+
+  .hub-logo {
+    max-width: 175px;
+  }
+
+  .hub-divider {
+    margin: 22px 0 24px;
+  }
+
+  .hub-buttons {
+    gap: 12px;
+  }
+
+  .hub-button {
+    min-height: 52px;
+    padding: 12px 16px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-button {
+    transition: none;
+  }
+
+  .hub-button:hover,
+  .hub-button:active {
+    transform: none;
+  }
+}

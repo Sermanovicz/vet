@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hub de Links</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="hub-wrapper">
+    <section class="hub-card" aria-label="Central de Links">
+      <!-- Logotipo centralizado -->
+      <header class="hub-header">
+        <img
+          src="logotipo.webp"
+          alt="Logotipo Medicina Veterinária"
+          class="hub-logo"
+        >
+      </header>
+
+      <hr class="hub-divider" aria-hidden="true">
+
+      <!--
+        ====================================================================
+        COMO EDITAR OS BOTÕES:
+        1. Em href="", coloque o endereço (link) da página de destino.
+           Exemplo: href="https://exemplo.com.br" ou href="../index.html"
+        2. Entre > e </a>, escreva o texto que aparecerá no botão.
+           Exemplo: <a class="hub-button" href="https://exemplo.com" target="_blank" rel="noopener noreferrer">Meu Botão</a>
+        3. Abrir na mesma aba ou em nova aba:
+           - Para abrir em NOVA aba: mantenha target="_blank" rel="noopener noreferrer"
+           - Para abrir na MESMA aba: apague target="_blank" rel="noopener noreferrer"
+
+        COMO ADICIONAR NOVOS BOTÕES:
+        Basta copiar uma das linhas <a ...></a> abaixo e colar logo depois
+        do último botão, mantendo-a dentro de <nav class="hub-buttons">.
+        ====================================================================
+      -->
+      <nav class="hub-buttons" aria-label="Links rápidos">
+        <!-- Botão 1: preencha o link em href="" e o texto entre > e </a> -->
+        <a class="hub-button" href="" target="_blank" rel="noopener noreferrer"></a>
+
+        <!-- Botão 2: preencha o link em href="" e o texto entre > e </a> -->
+        <a class="hub-button" href="" target="_blank" rel="noopener noreferrer"></a>
+
+        <!-- Botão 3: preencha o link em href="" e o texto entre > e </a> -->
+        <a class="hub-button" href="" target="_blank" rel="noopener noreferrer"></a>
+
+        <!-- Botão 4: preencha o link em href="" e o texto entre > e </a> -->
+        <a class="hub-button" href="" target="_blank" rel="noopener noreferrer"></a>
+
+        <!-- Botão 5: preencha o link em href="" e o texto entre > e </a> -->
+        <a class="hub-button" href="" target="_blank" rel="noopener noreferrer"></a>
+      </nav>
+    </section>
+  </main>
+
+  <!-- Evita recarregar a página caso um botão ainda esteja com href="" vazio -->
+  <script>
+    document.querySelectorAll('.hub-button').forEach((button) => {
+      button.addEventListener('click', (event) => {
+        const href = (button.getAttribute('href') || '').trim();
+        if (!href) {
+          event.preventDefault();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
