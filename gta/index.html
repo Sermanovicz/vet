@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia de Trânsito Animal (GTA) - Clínica Veterinária Santa Terezinha</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de controle (não impressa) -->
+  <header class="toolbar no-print">
+    <div class="toolbar-title">
+      <span>GTA &mdash; Atestado de Saúde Veterinário</span>
+      <span class="toolbar-badge">A4 Pronto para Impressão</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn btn-secondary" id="btnLimpar">Limpar campos</button>
+      <button type="button" class="btn btn-primary" id="btnImprimir">Imprimir / Salvar PDF</button>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <form id="gtaForm" class="document-sheet" autocomplete="off" novalidate>
+      <!-- Cabeçalho PNG original extraído de GTA v2.docx (sem edição ou alteração) -->
+      <div class="clinic-header">
+        <img
+          src="cabecalho-clinica.png"
+          alt="Clínica Veterinária Santa Terezinha - Consultas, Cirurgias, Vacinações, Banhos Medicinais - Dr. Almir J. Bernardino CRMV-SP 4749, Dr. Ivan R. Bernardino CRMV-SP 7996, Dr. Tiago L. Bernardino CRMV-SP 31360 - Trav. Jorge Coury Athiê, nº 222 - Piracicaba/SP - Pç. Central de Sta. Terezinha - CEP 13411-056"
+        />
+      </div>
+
+      <!-- DADOS DO TUTOR -->
+      <section class="section" aria-labelledby="titulo-tutor">
+        <h2 id="titulo-tutor" class="section-title">DADOS DO TUTOR</h2>
+
+        <div class="grid grid-tutor-1 field-row">
+          <div class="field">
+            <label for="tutorNome">Nome:</label>
+            <input type="text" id="tutorNome" name="tutorNome" placeholder="Nome completo do tutor" />
+            <span class="print-value" data-for="tutorNome"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-tutor-2 field-row">
+          <div class="field">
+            <label for="tutorCpf">CPF:</label>
+            <input type="text" id="tutorCpf" name="tutorCpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" />
+            <span class="print-value" data-for="tutorCpf"></span>
+          </div>
+          <div class="field">
+            <label for="tutorRg">RG:</label>
+            <input type="text" id="tutorRg" name="tutorRg" placeholder="RG" />
+            <span class="print-value" data-for="tutorRg"></span>
+          </div>
+          <div class="field">
+            <label for="tutorContato">Contato:</label>
+            <input type="tel" id="tutorContato" name="tutorContato" inputmode="tel" maxlength="15" placeholder="(  ) " />
+            <span class="print-value" data-for="tutorContato"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-tutor-3 field-row">
+          <div class="field">
+            <label for="tutorEndereco">Endereço:</label>
+            <input type="text" id="tutorEndereco" name="tutorEndereco" placeholder="Rua, número e complemento" />
+            <span class="print-value" data-for="tutorEndereco"></span>
+          </div>
+          <div class="field">
+            <label for="tutorCep">CEP:</label>
+            <input type="text" id="tutorCep" name="tutorCep" inputmode="numeric" maxlength="9" placeholder="00000-000" />
+            <span class="print-value" data-for="tutorCep"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-tutor-4 field-row">
+          <div class="field">
+            <label for="tutorBairro">Bairro:</label>
+            <input type="text" id="tutorBairro" name="tutorBairro" placeholder="Bairro" />
+            <span class="print-value" data-for="tutorBairro"></span>
+          </div>
+          <div class="field">
+            <label for="tutorCidade">Cidade:</label>
+            <input type="text" id="tutorCidade" name="tutorCidade" placeholder="Cidade" />
+            <span class="print-value" data-for="tutorCidade"></span>
+          </div>
+          <div class="field">
+            <label for="tutorEstado">Estado:</label>
+            <input type="text" id="tutorEstado" name="tutorEstado" placeholder="UF ou Estado" />
+            <span class="print-value" data-for="tutorEstado"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- DADOS DO PACIENTE -->
+      <section class="section section-patient" aria-labelledby="titulo-paciente">
+        <h2 id="titulo-paciente" class="section-title">DADOS DO PACIENTE</h2>
+
+        <div class="grid grid-patient field-row">
+          <div class="field">
+            <label for="pacienteNome">Nome:</label>
+            <input type="text" id="pacienteNome" name="pacienteNome" placeholder="Nome do animal" />
+            <span class="print-value" data-for="pacienteNome"></span>
+          </div>
+          <div class="field">
+            <label for="pacienteEspecie">Espécie:</label>
+            <select id="pacienteEspecie" name="pacienteEspecie"></select>
+            <span class="print-value" data-for="pacienteEspecie"></span>
+          </div>
+          <div class="field">
+            <label for="pacienteRaca">Raça:</label>
+            <select id="pacienteRaca" name="pacienteRaca"></select>
+            <span class="print-value" data-for="pacienteRaca"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-patient field-row">
+          <div class="field">
+            <label for="pacienteIdade">Idade:</label>
+            <input type="text" id="pacienteIdade" name="pacienteIdade" placeholder="Ex.: 3 anos" />
+            <span class="print-value" data-for="pacienteIdade"></span>
+          </div>
+          <div class="field">
+            <label for="pacientePorte">Porte:</label>
+            <select id="pacientePorte" name="pacientePorte"></select>
+            <span class="print-value" data-for="pacientePorte"></span>
+          </div>
+          <div class="field">
+            <label for="pacienteSexo">Sexo:</label>
+            <select id="pacienteSexo" name="pacienteSexo"></select>
+            <span class="print-value" data-for="pacienteSexo"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-patient field-row">
+          <div class="field">
+            <label for="pacientePelagem">Pelagem:</label>
+            <input type="text" id="pacientePelagem" name="pacientePelagem" placeholder="Cor / pelagem" />
+            <span class="print-value" data-for="pacientePelagem"></span>
+          </div>
+          <div class="field">
+            <label for="pacientePeso">Peso:</label>
+            <input type="text" id="pacientePeso" name="pacientePeso" placeholder="Ex.: 5,2 kg" />
+            <span class="print-value" data-for="pacientePeso"></span>
+          </div>
+          <div class="field">
+            <label for="pacienteMicrochip">Microchip:</label>
+            <input type="text" id="pacienteMicrochip" name="pacienteMicrochip" placeholder="Nº do microchip" />
+            <span class="print-value" data-for="pacienteMicrochip"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- DECLARAÇÃO GTA -->
+      <section class="section" aria-labelledby="titulo-gta">
+        <h1 id="titulo-gta" class="gta-heading">GUIA DE TRÂNSITO ANIMAL</h1>
+
+        <p class="declaration">
+          Declaro que o animal acima identificado foi examinado nesta data, se encontra clinicamente sadio, isento de ectoparasitas à inspeção clínica, vacinado e vermifugado, estando apto para a realização de viagens intermunicipais e interestaduais.
+        </p>
+
+        <!-- VACINA 1 -->
+        <div class="grid grid-vaccine field-row">
+          <div class="field">
+            <label for="vacina1">Vacina:</label>
+            <select id="vacina1" name="vacina1"></select>
+            <span class="print-value" data-for="vacina1"></span>
+          </div>
+          <div class="field">
+            <label for="lote1">Lote:</label>
+            <input type="text" id="lote1" name="lote1" placeholder="Lote" />
+            <span class="print-value" data-for="lote1"></span>
+          </div>
+          <div class="field">
+            <label for="laboratorio1">Laboratório:</label>
+            <select id="laboratorio1" name="laboratorio1"></select>
+            <span class="print-value" data-for="laboratorio1"></span>
+          </div>
+        </div>
+
+        <!-- VACINA 2 -->
+        <div class="grid grid-vaccine field-row">
+          <div class="field">
+            <label for="vacina2">Vacina:</label>
+            <select id="vacina2" name="vacina2"></select>
+            <span class="print-value" data-for="vacina2"></span>
+          </div>
+          <div class="field">
+            <label for="lote2">Lote:</label>
+            <input type="text" id="lote2" name="lote2" placeholder="Lote" />
+            <span class="print-value" data-for="lote2"></span>
+          </div>
+          <div class="field">
+            <label for="laboratorio2">Laboratório:</label>
+            <select id="laboratorio2" name="laboratorio2"></select>
+            <span class="print-value" data-for="laboratorio2"></span>
+          </div>
+        </div>
+
+        <p class="validity">
+          Esse atestado de saúde tem validade de <strong>10 dias</strong> a partir desta data.
+        </p>
+
+        <p class="date-line">
+          <span>Piracicaba, <span id="dataFormatada"></span></span>
+          <input
+            type="date"
+            id="dataDocumento"
+            class="date-picker-inline no-print"
+            aria-label="Alterar data do atestado"
+            title="Alterar data do atestado"
+          />
+        </p>
+      </section>
+
+      <!-- ASSINATURA / VETERINÁRIO -->
+      <section class="signature-section" aria-label="Assinatura do médico-veterinário">
+        <div class="signature-line"></div>
+        <div class="vet-selector-wrap no-print">
+          <select id="veterinario" name="veterinario" aria-label="Selecionar veterinário"></select>
+        </div>
+        <div id="veterinarioDisplay" class="vet-display"></div>
+      </section>
+    </form>
+
+    <p class="screen-hint no-print">
+      Dica: ao imprimir, o botão &ldquo;Imprimir / Salvar PDF&rdquo; gera automaticamente a folha em formato A4 limpa, sem bordas de formulário.
+    </p>
+  </main>
+
+  <script>
+    /* =========================================================================
+       LISTAS DE SELEÇÃO (DROPDOWNS)
+       Para adicionar novas raças, vacinas ou laboratórios no futuro,
+       basta incluir novos itens nos arrays abaixo (entre aspas, separados por vírgula).
+       ========================================================================= */
+
+    const ESPECIES = [
+      "Canino",
+      "Felino"
+    ];
+
+    // Raças filtradas por espécie
+    const RACAS_POR_ESPECIE = {
+      Canino: [
+        "Afghan Hound",
+        "Airedale Terrier",
+        "Akita Americano",
+        "Akita Inu",
+        "American Bully",
+        "American Staffordshire Terrier",
+        "Australian Cattle Dog (Boiadeiro Australiano)",
+        "Basenji",
+        "Basset Hound",
+        "Beagle",
+        "Bernese Mountain Dog",
+        "Bichon Frisé",
+        "Bloodhound",
+        "Border Collie",
+        "Borzoi",
+        "Boston Terrier",
+        "Boxer",
+        "Bull Terrier",
+        "Buldogue Americano",
+        "Buldogue Campeiro",
+        "Buldogue Francês",
+        "Buldogue Inglês",
+        "Bullmastiff",
+        "Cane Corso",
+        "Cão de Crista Chinês",
+        "Cão de Montanha dos Pirenéus",
+        "Cavalier King Charles Spaniel",
+        "Chihuahua",
+        "Chow Chow",
+        "Cocker Spaniel Americano",
+        "Cocker Spaniel Inglês",
+        "Collie",
+        "Coton de Tuléar",
+        "Dachshund (Teckel)",
+        "Dálmata",
+        "Doberman",
+        "Dogo Argentino",
+        "Dogue Alemão",
+        "Dogue de Bordeaux",
+        "Fila Brasileiro",
+        "Fox Paulistinha (Terrier Brasileiro)",
+        "Fox Terrier",
+        "Galgo Inglês (Greyhound)",
+        "Golden Retriever",
+        "Husky Siberiano",
+        "Jack Russell Terrier",
+        "Komondor",
+        "Kuvasz",
+        "Labrador Retriever",
+        "Lhasa Apso",
+        "Lulu da Pomerânia (Spitz Alemão)",
+        "Malamute do Alasca",
+        "Maltês",
+        "Mastiff Inglês",
+        "Mastim Napolitano",
+        "Mastim Tibetano",
+        "Old English Sheepdog",
+        "Papillon",
+        "Pastor Alemão",
+        "Pastor Australiano",
+        "Pastor Belga Malinois",
+        "Pastor Branco Suíço",
+        "Pastor de Shetland",
+        "Pequinês",
+        "Pinscher Miniatura",
+        "Pit Bull",
+        "Pointer Inglês",
+        "Poodle",
+        "Pug",
+        "Rhodesian Ridgeback",
+        "Rottweiler",
+        "Saluki",
+        "Samoieda",
+        "São Bernardo",
+        "Schnauzer Miniatura",
+        "Setter Irlandês",
+        "Shar-Pei",
+        "Shiba Inu",
+        "Shih Tzu",
+        "Staffordshire Bull Terrier",
+        "Terra-Nova",
+        "Terrier Escocês",
+        "Weimaraner",
+        "Welsh Corgi Pembroke",
+        "West Highland White Terrier",
+        "Whippet",
+        "Yorkshire Terrier",
+        "Sem Raça Definida (SRD)"
+      ],
+      Felino: [
+        "Abissínio",
+        "American Shorthair",
+        "Angorá Turco",
+        "Azul Russo (Russian Blue)",
+        "Balinês",
+        "Bengal",
+        "Bosque da Noruega",
+        "British Longhair",
+        "British Shorthair",
+        "Burmês",
+        "Chartreux",
+        "Cornish Rex",
+        "Devon Rex",
+        "Exótico (Exotic Shorthair)",
+        "Himalaio",
+        "Maine Coon",
+        "Manx",
+        "Mau Egípcio",
+        "Munchkin",
+        "Ocicat",
+        "Oriental Shorthair",
+        "Pelo Curto Brasileiro",
+        "Persa",
+        "Ragdoll",
+        "Sagrado da Birmânia",
+        "Savannah",
+        "Scottish Fold",
+        "Selkirk Rex",
+        "Siamês",
+        "Siberiano",
+        "Singapura",
+        "Snowshoe",
+        "Somali",
+        "Sphynx",
+        "Tonquinês",
+        "Van Turco",
+        "Sem Raça Definida (SRD)"
+      ]
+    };
+
+    const PORTES = [
+      "Micro",
+      "Pequeno",
+      "Médio",
+      "Grande",
+      "Gigante"
+    ];
+
+    const SEXOS = [
+      "Fêmea",
+      "Macho"
+    ];
+
+    // Vacinas - linha 1 (mantida exatamente como em GTA v2.docx)
+    const VACINAS_LINHA_1 = [
+      "Felocell CVR-C",
+      "Nobivac Puppy",
+      "Nobivac DHPPi+L",
+      "Vanguard HTLP 5/CV-L",
+      "Vanguard Plus"
+    ];
+
+    // Vacinas - linha 2 (mantida exatamente como em GTA v2.docx)
+    const VACINAS_LINHA_2 = [
+      "Canigen R",
+      "Nobivac Raiva",
+      "Rabisin-I"
+    ];
+
+    // Laboratórios (mantida exatamente como em GTA v2.docx)
+    const LABORATORIOS = [
+      "Boehringer Ingelheim",
+      "MSD",
+      "Virbac",
+      "Zoetis"
+    ];
+
+    // Veterinários (mantida exatamente como em GTA v2.docx, com quebra de linha entre nome, CRMV e MAPA quando existir)
+    const VETERINARIOS = [
+      {
+        label: "Dr. Almir J. Bernardino | CRMV-SP 4749",
+        linhas: [
+          "Dr. Almir J. Bernardino",
+          "CRMV-SP 4749"
+        ]
+      },
+      {
+        label: "Dr. Iuri Sermanovicz | CRMV-SP 29.363 | MAPA MV00313682020",
+        linhas: [
+          "Dr. Iuri Sermanovicz",
+          "CRMV-SP 29.363",
+          "MAPA MV00313682020"
+        ]
+      },
+      {
+        label: "Dr. Tiago L. Bernardino | CRMV-SP 31360",
+        linhas: [
+          "Dr. Tiago L. Bernardino",
+          "CRMV-SP 31360"
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       INICIALIZAÇÃO E COMPORTAMENTO DO FORMULÁRIO
+       ========================================================================= */
+
+    function popularSelect(selectId, opcoes, placeholder, valorInicial = "") {
+      const select = document.getElementById(selectId);
+      select.innerHTML = "";
+
+      const optDefault = document.createElement("option");
+      optDefault.value = "";
+      optDefault.textContent = placeholder;
+      select.appendChild(optDefault);
+
+      opcoes.forEach((item) => {
+        const option = document.createElement("option");
+        option.value = item;
+        option.textContent = item;
+        select.appendChild(option);
+      });
+
+      if (valorInicial && opcoes.includes(valorInicial)) {
+        select.value = valorInicial;
+      }
+    }
+
+    function popularVeterinarios() {
+      const select = document.getElementById("veterinario");
+      select.innerHTML = "";
+
+      const optDefault = document.createElement("option");
+      optDefault.value = "";
+      optDefault.textContent = "Escolher veterinário.";
+      select.appendChild(optDefault);
+
+      VETERINARIOS.forEach((vet, index) => {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = vet.label;
+        select.appendChild(option);
+      });
+
+      atualizarExibicaoVeterinario();
+    }
+
+    function atualizarExibicaoVeterinario() {
+      const select = document.getElementById("veterinario");
+      const display = document.getElementById("veterinarioDisplay");
+      display.innerHTML = "";
+
+      if (select.value === "") {
+        const span = document.createElement("span");
+        span.className = "vet-placeholder";
+        span.textContent = "Selecione o veterinário acima para exibir nome e registro com quebra de linha.";
+        display.appendChild(span);
+        return;
+      }
+
+      const vet = VETERINARIOS[Number(select.value)];
+      if (!vet) return;
+
+      vet.linhas.forEach((linha) => {
+        const span = document.createElement("span");
+        span.className = "vet-line";
+        span.textContent = linha;
+        display.appendChild(span);
+      });
+    }
+
+    function sincronizarImpressao() {
+      const spans = document.querySelectorAll(".print-value[data-for]");
+      spans.forEach((span) => {
+        const target = document.getElementById(span.getAttribute("data-for"));
+        if (!target) return;
+        const valor = (target.value || "").trim();
+        span.textContent = valor;
+      });
+      atualizarExibicaoVeterinario();
+    }
+
+    // Formatação da data por extenso em português (igual ao Word)
+    function paraIsoLocal(dateObj) {
+      const ano = dateObj.getFullYear();
+      const mes = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const dia = String(dateObj.getDate()).padStart(2, "0");
+      return `${ano}-${mes}-${dia}`;
+    }
+
+    function atualizarDataPorExtenso(isoDate) {
+      const target = document.getElementById("dataFormatada");
+      if (!isoDate) {
+        target.textContent = "";
+        return;
+      }
+      const [ano, mes, dia] = isoDate.split("-").map(Number);
+      const data = new Date(ano, mes - 1, dia, 12, 0, 0);
+      const formatador = new Intl.DateTimeFormat("pt-BR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      target.textContent = formatador.format(data);
+    }
+
+    // Máscaras suaves (CPF, CEP e Telefone)
+    function aplicarMascaraCpf(input) {
+      let v = input.value.replace(/\D/g, "").slice(0, 11);
+      if (v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, "$1.$2.$3-$4");
+      else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{1,3})/, "$1.$2.$3");
+      else if (v.length > 3) v = v.replace(/(\d{3})(\d{1,3})/, "$1.$2");
+      input.value = v;
+    }
+
+    function aplicarMascaraCep(input) {
+      let v = input.value.replace(/\D/g, "").slice(0, 8);
+      if (v.length > 5) v = v.replace(/(\d{5})(\d{1,3})/, "$1-$2");
+      input.value = v;
+    }
+
+    function aplicarMascaraTelefone(input) {
+      let v = input.value.replace(/\D/g, "").slice(0, 11);
+      if (v.length > 10) {
+        v = v.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
+      } else if (v.length > 6) {
+        v = v.replace(/(\d{2})(\d{4})(\d{0,4})/, "($1) $2-$3");
+      } else if (v.length > 2) {
+        v = v.replace(/(\d{2})(\d{0,5})/, "($1) $2");
+      } else if (v.length > 0) {
+        v = "(" + v;
+      }
+      input.value = v;
+    }
+
+    function atualizarRacasPorEspecie() {
+      const selectEspecie = document.getElementById("pacienteEspecie");
+      const selectRaca = document.getElementById("pacienteRaca");
+      const especie = selectEspecie.value;
+      const racaAtual = selectRaca.value;
+
+      if (!especie || !RACAS_POR_ESPECIE[especie]) {
+        popularSelect("pacienteRaca", [], "Selecione a espécie primeiro.");
+        selectRaca.disabled = true;
+        return;
+      }
+
+      const listaRacas = RACAS_POR_ESPECIE[especie];
+      selectRaca.disabled = false;
+      popularSelect("pacienteRaca", listaRacas, "Escolher um item.", racaAtual);
+    }
+
+    // Popular todos os dropdowns
+    popularSelect("pacienteEspecie", ESPECIES, "Escolher um item.");
+    atualizarRacasPorEspecie();
+    popularSelect("pacientePorte", PORTES, "Escolher um item.");
+    popularSelect("pacienteSexo", SEXOS, "Escolher um item.");
+    popularSelect("vacina1", VACINAS_LINHA_1, "Escolher um item.");
+    popularSelect("vacina2", VACINAS_LINHA_2, "Escolher um item.");
+    popularSelect("laboratorio1", LABORATORIOS, "Escolher um item.");
+    popularSelect("laboratorio2", LABORATORIOS, "Escolher um item.");
+    popularVeterinarios();
+
+    // Inicializar data de hoje
+    const inputData = document.getElementById("dataDocumento");
+    inputData.value = paraIsoLocal(new Date());
+    atualizarDataPorExtenso(inputData.value);
+
+    // Eventos
+    inputData.addEventListener("change", () => {
+      atualizarDataPorExtenso(inputData.value);
+    });
+
+    document.getElementById("pacienteEspecie").addEventListener("change", () => {
+      atualizarRacasPorEspecie();
+      sincronizarImpressao();
+    });
+
+    document.getElementById("veterinario").addEventListener("change", () => {
+      atualizarExibicaoVeterinario();
+    });
+
+    document.getElementById("tutorCpf").addEventListener("input", (e) => {
+      aplicarMascaraCpf(e.target);
+      sincronizarImpressao();
+    });
+
+    document.getElementById("tutorCep").addEventListener("input", (e) => {
+      aplicarMascaraCep(e.target);
+      sincronizarImpressao();
+    });
+
+    document.getElementById("tutorContato").addEventListener("input", (e) => {
+      aplicarMascaraTelefone(e.target);
+      sincronizarImpressao();
+    });
+
+    document.getElementById("gtaForm").addEventListener("input", sincronizarImpressao);
+    document.getElementById("gtaForm").addEventListener("change", sincronizarImpressao);
+    window.addEventListener("beforeprint", sincronizarImpressao);
+
+    document.getElementById("btnImprimir").addEventListener("click", () => {
+      sincronizarImpressao();
+      window.print();
+    });
+
+    document.getElementById("btnLimpar").addEventListener("click", () => {
+      if (!confirm("Deseja limpar todos os campos preenchidos?")) return;
+      document.getElementById("gtaForm").reset();
+      atualizarRacasPorEspecie();
+      inputData.value = paraIsoLocal(new Date());
+      atualizarDataPorExtenso(inputData.value);
+      sincronizarImpressao();
+    });
+
+    sincronizarImpressao();
+  </script>
+</body>
+</html>
