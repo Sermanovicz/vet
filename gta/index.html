@@ -159,7 +159,7 @@
         </p>
 
         <!-- VACINA 1 -->
-        <div class="grid grid-vaccine field-row">
+        <div class="grid grid-vaccine field-row vaccine-row" data-row="1">
           <div class="field">
             <label for="vacina1">Vacina:</label>
             <select id="vacina1" name="vacina1"></select>
@@ -178,7 +178,7 @@
         </div>
 
         <!-- VACINA 2 -->
-        <div class="grid grid-vaccine field-row">
+        <div class="grid grid-vaccine field-row vaccine-row" data-row="2">
           <div class="field">
             <label for="vacina2">Vacina:</label>
             <select id="vacina2" name="vacina2"></select>
@@ -193,6 +193,44 @@
             <label for="laboratorio2">Laboratório:</label>
             <select id="laboratorio2" name="laboratorio2"></select>
             <span class="print-value" data-for="laboratorio2"></span>
+          </div>
+        </div>
+
+        <!-- VACINA 3 -->
+        <div class="grid grid-vaccine field-row vaccine-row" data-row="3">
+          <div class="field">
+            <label for="vacina3">Vacina:</label>
+            <select id="vacina3" name="vacina3"></select>
+            <span class="print-value" data-for="vacina3"></span>
+          </div>
+          <div class="field">
+            <label for="lote3">Lote:</label>
+            <input type="text" id="lote3" name="lote3" placeholder="Lote" />
+            <span class="print-value" data-for="lote3"></span>
+          </div>
+          <div class="field">
+            <label for="laboratorio3">Laboratório:</label>
+            <select id="laboratorio3" name="laboratorio3"></select>
+            <span class="print-value" data-for="laboratorio3"></span>
+          </div>
+        </div>
+
+        <!-- VACINA 4 -->
+        <div class="grid grid-vaccine field-row vaccine-row" data-row="4">
+          <div class="field">
+            <label for="vacina4">Vacina:</label>
+            <select id="vacina4" name="vacina4"></select>
+            <span class="print-value" data-for="vacina4"></span>
+          </div>
+          <div class="field">
+            <label for="lote4">Lote:</label>
+            <input type="text" id="lote4" name="lote4" placeholder="Lote" />
+            <span class="print-value" data-for="lote4"></span>
+          </div>
+          <div class="field">
+            <label for="laboratorio4">Laboratório:</label>
+            <select id="laboratorio4" name="laboratorio4"></select>
+            <span class="print-value" data-for="laboratorio4"></span>
           </div>
         </div>
 
@@ -401,6 +439,12 @@
       "Rabisin-I"
     ];
 
+    // Vacinas - linhas 3 e 4 (reutilizam as listas existentes sem alterá-las)
+    const VACINAS_LINHAS_EXTRAS = [
+      ...VACINAS_LINHA_1,
+      ...VACINAS_LINHA_2
+    ];
+
     // Laboratórios (mantida exatamente como em GTA v2.docx)
     const LABORATORIOS = [
       "Boehringer Ingelheim",
@@ -503,6 +547,23 @@
       });
     }
 
+    function atualizarVisibilidadeVacinasImpressao() {
+      const linhas = document.querySelectorAll(".vaccine-row[data-row]");
+      linhas.forEach((linha) => {
+        const idx = linha.getAttribute("data-row");
+        const vacina = document.getElementById(`vacina${idx}`);
+        const lote = document.getElementById(`lote${idx}`);
+        const laboratorio = document.getElementById(`laboratorio${idx}`);
+
+        const vazio =
+          (!vacina || vacina.value.trim() === "") &&
+          (!lote || lote.value.trim() === "") &&
+          (!laboratorio || laboratorio.value.trim() === "");
+
+        linha.classList.toggle("vaccine-row-empty", vazio);
+      });
+    }
+
     function sincronizarImpressao() {
       const spans = document.querySelectorAll(".print-value[data-for]");
       spans.forEach((span) => {
@@ -511,6 +572,7 @@
         const valor = (target.value || "").trim();
         span.textContent = valor;
       });
+      atualizarVisibilidadeVacinasImpressao();
       atualizarExibicaoVeterinario();
     }
 
@@ -592,8 +654,12 @@
     popularSelect("pacienteSexo", SEXOS, "Escolher um item.");
     popularSelect("vacina1", VACINAS_LINHA_1, "Escolher um item.");
     popularSelect("vacina2", VACINAS_LINHA_2, "Escolher um item.");
+    popularSelect("vacina3", VACINAS_LINHAS_EXTRAS, "Escolher um item.");
+    popularSelect("vacina4", VACINAS_LINHAS_EXTRAS, "Escolher um item.");
     popularSelect("laboratorio1", LABORATORIOS, "Escolher um item.");
     popularSelect("laboratorio2", LABORATORIOS, "Escolher um item.");
+    popularSelect("laboratorio3", LABORATORIOS, "Escolher um item.");
+    popularSelect("laboratorio4", LABORATORIOS, "Escolher um item.");
     popularVeterinarios();
 
     // Inicializar data de hoje

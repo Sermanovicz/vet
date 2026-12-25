@@ -544,6 +544,11 @@ body {
     grid-template-columns: 1.15fr 0.78fr 1.27fr !important;
   }
 
+  /* Oculta linhas de vacina não preenchidas ou com dropdowns não modificados */
+  .vaccine-row-empty {
+    display: none !important;
+  }
+
   .field {
     flex-direction: row !important;
     align-items: baseline !important;
